@@ -1,0 +1,13 @@
+/target
+**/target
+.lock
+**/.lock
+.env
+**/.env
+**.log
+
+.zed/
+.vscode/
+
+.session
+
