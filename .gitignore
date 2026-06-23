@@ -1,13 +1,13 @@
 /target
 **/target
-.lock
-**/.lock
+*.lock
 .env
 **/.env
 **.log
+/example
+/test
 
 .zed/
 .vscode/
 
 .session
-
