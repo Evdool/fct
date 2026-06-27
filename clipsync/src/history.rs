@@ -4,7 +4,7 @@ use std::{env, fs};
 
 use chrono::Local;
 
-// const HOME_DIR:PathBuf = env::home_dir().expect("failed to get home path").join(".clipsync_rusts");
+
 const HISTORY_FILE: &str = ".clipsync_rust";
 
 #[derive(Serialize, Deserialize)]
@@ -66,11 +66,3 @@ impl History {
     }
 }
 
-#[cfg(test)]
-mod test {
-
-    #[test]
-    fn test_time() {
-        println!("text: {}", terminal_clipboard::get_string().unwrap());
-    }
-}
