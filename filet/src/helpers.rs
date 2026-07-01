@@ -1,3 +1,4 @@
+use core::str;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
@@ -10,6 +11,13 @@ use std::{cmp::min, fs, io};
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Info {
     pub files: usize,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct Accept {
+    pub checksum: Option<String>,
+    pub exists: bool,
+    pub seek: usize,
 }
 
 #[derive(Serialize, Deserialize, Debug)]
