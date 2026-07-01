@@ -12,5 +12,5 @@ hex = "0.4.3"
 filet = { version = "0.1.0", path = "filet" }
 indicatif = "0.18.4"
 clipsync = { version = "0.1.0", path = "clipsync" }
-terminal-clipboard = "0.4.1"
 chrono = "0.4.45"
+termux-clipboard = "=0.1.0"

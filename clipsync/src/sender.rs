@@ -1,6 +1,7 @@
 use std::{io::Write, net::TcpStream};
 
 use crate::history::{History, Kind};
+use crate::clipboard::terminal_clipboard;
 
 pub struct ClipboardSender {
     pub socket: TcpStream,

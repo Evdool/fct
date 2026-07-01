@@ -2,6 +2,7 @@ use std::io::Read;
 use std::net::TcpStream;
 
 use crate::history::{History, Kind};
+use crate::clipboard::terminal_clipboard;
 
 pub struct ClipboardReciver {
     pub socket: TcpStream,
@@ -47,7 +48,7 @@ impl ClipboardReciver {
                         continue;
                     }
                     if text != last_recv {
-                        terminal_clipboard::set_string(&text).unwrap();
+                        terminal_clipboard::set_string(text.clone()).unwrap();
                         history.save(text.as_str().to_string()).unwrap();
                         last_recv = text;
                         if self.verbose {
