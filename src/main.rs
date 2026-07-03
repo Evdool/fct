@@ -8,7 +8,7 @@ use clap::{Args, Parser, Subcommand};
 
 #[derive(Parser)]
 #[command(name = "fct")]
-#[command(author = "Abdul, <abdulabdul798253@gmail.com>")]
+#[command(author = "Abdul, <Abdurrahmanumar360@gmail.com>")]
 #[command(version = "1.0")]
 #[command(about = "file transfer program written in rust",long_about=None)]
 struct Cli {

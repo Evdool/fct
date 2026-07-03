@@ -1,7 +1,11 @@
+use std::io;
+// use std::io;
 use std::{io::Write, net::TcpStream};
 
 use crate::history::{History, Kind};
 use crate::clipboard::terminal_clipboard;
+
+
 
 pub struct ClipboardSender {
     pub socket: TcpStream,
@@ -9,6 +13,11 @@ pub struct ClipboardSender {
     pub stream: bool,
 }
 
+// enum TextKind {
+//     Pipe,
+//     Clipboard
+    
+// }
 impl ClipboardSender {
     pub fn new(socket: TcpStream, verbose: bool, stream: bool) -> Self {
         Self {
@@ -27,6 +36,8 @@ impl ClipboardSender {
     }
 
     pub fn send(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+        let pipedtext:Option<String> = Some(io::read_to_string(io::stdin())?);
+        
         let kind = Kind::Send;
         let history = History::new(self.verbose, kind);
 
@@ -35,7 +46,7 @@ impl ClipboardSender {
                 let mut lastsend = String::new();
 
                 loop {
-                    // if !self.socket{break ;}
+
                     let content = terminal_clipboard::get_string().unwrap();
 
                     if lastsend != content {
@@ -49,7 +60,13 @@ impl ClipboardSender {
                 }
             }
             false => {
-                let text = terminal_clipboard::get_string().unwrap();
+
+                let text = match  pipedtext{
+                    Some(text_) => text_,
+                    None => terminal_clipboard::get_string()?
+                    
+                };
+             
                 self.sendtext(&text);
                 history.save(text)?;
                 Ok(())
