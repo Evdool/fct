@@ -1,6 +1,6 @@
-use std::io::{Read, Seek, SeekFrom};
+use std::io::{Error, Read, Seek, SeekFrom};
 use std::path::PathBuf;
-use std::process::exit;
+//use std::process::exit;
 use std::{cmp, vec};
 use std::{
     fs,
@@ -49,7 +49,7 @@ impl FileSender {
             let checksum = accept.checksum.unwrap();
             if checksum == info.checksum.clone() {
                 println!("file already there");
-                exit(0)
+                return Err(Error::new(io::ErrorKind::AlreadyExists, "file already sent"));
             }
             println!("[CONTINUE] sending remaing file content");
             filep.seek(SeekFrom::Start(accept.seek as u64))?;
@@ -95,8 +95,13 @@ impl FileSender {
         let mut sent = 0usize;
         while sent < files.len() {
             let file = files[sent].clone();
-            self.sendfile(file.as_path())?;
-            sent += 1;
+            
+            match self.sendfile(&file) {
+                Ok(()) => sent += 1,
+                Err(_) => continue
+                
+            }
+
         }
         Ok(())
     }
