@@ -1,6 +1,6 @@
 use crate::helpers::{hashfile, progress_bar, Accept, FileInfo, Info};
 
-use std::fs::{File, OpenOptions};
+use std::fs::OpenOptions;
 use std::io::{Error, ErrorKind, Write};
 use std::path::{Path, PathBuf};
 
@@ -48,7 +48,7 @@ impl FileReciver {
             .write(true)
             .open(&filepath);
 
-        let mut file:Result<File,std::io::Error> = match filep {
+        let mut file = match filep {
             Ok( file_) => {
                 let checksum = None;
                 let seek = 0;
@@ -63,7 +63,7 @@ impl FileReciver {
                 let len = header.len() as u32;
                 self.socket.write_all(&len.to_be_bytes())?;
                 self.socket.write_all(&header)?;
-                Ok(file_)
+                file_
             }
 
             Err(err) => {
@@ -90,7 +90,7 @@ impl FileReciver {
                         println!("file alredy there verified by hash");
                         return Err(Error::new(ErrorKind::AlreadyExists,"even though file alredy exist"));
                     }
-                    Ok(file)
+                    file
                 } else {
                     todo!()
                 }
@@ -107,7 +107,7 @@ impl FileReciver {
             let data = self.socket.read(&mut buffer)?;
 
 
-            file.unwrap().write_all(&buffer[..data])?;
+            file.write_all(&buffer[..data])?;
             
 
             bar.inc(data as u64);
